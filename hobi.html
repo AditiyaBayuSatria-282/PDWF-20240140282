@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hobi — My Personal Page</title>
+  <style>
+/* ===== GLOBAL ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0b0b0f;
+  --surface: #13131a;
+  --accent: #e8c46a;
+  --accent2: #7c6bff;
+  --text: #f0ede6;
+  --muted: #7a7870;
+  --border: rgba(255,255,255,0.07);
+  --ff-display: 'Playfair Display', serif;
+  --ff-body: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ff-body);
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Noise texture overlay */
+.noise {
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 999; opacity: 0.4;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 3rem;
+  background: rgba(11,11,15,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.nav-links { display: flex; gap: 2rem; }
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--accent); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7rem 3rem 4rem;
+  max-width: 900px;
+  animation: fadeUp 0.8s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-tag {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 1.0;
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+}
+
+.accent { color: var(--accent); font-style: italic; }
+
+.hero-sub {
+  max-width: 460px;
+  line-height: 1.7;
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-btns { display: flex; gap: 1rem; margin-bottom: 4rem; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #0b0b0f;
+  padding: 0.75rem 1.8rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+.btn-ghost {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Hero cards */
+.hero-cards { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  text-decoration: none;
+  color: var(--text);
+  text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+  min-width: 110px;
+}
+
+.card:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+.card-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.card-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ===== MARQUEE ===== */
+.marquee-wrap {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  padding: 0.9rem 0;
+  background: var(--surface);
+}
+
+.marquee {
+  display: flex;
+  gap: 0;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+}
+
+.marquee span {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-right: 0;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===== PAGE LAYOUT (biodata, about, hobi) ===== */
+.page-wrap {
+  min-height: 100vh;
+  padding: 7rem 3rem 4rem;
+  max-width: 800px;
+  margin: 0 auto;
+  animation: fadeUp 0.7s ease both;
+}
+
+.page-tag {
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+
+.page-title {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  margin-bottom: 2.5rem;
+  line-height: 1.1;
+}
+
+.divider {
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  margin-bottom: 2.5rem;
+  border-radius: 2px;
+}
+
+/* ===== BIODATA FORM ===== */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-card legend {
+  font-family: var(--ff-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1.8rem;
+  padding: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.2rem; }
+
+.form-group label {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  font-family: var(--ff-body);
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--accent); }
+
+.form-group select option { background: var(--bg); }
+
+.radio-group, .check-group {
+  display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.3rem;
+}
+
+.radio-group label, .check-group label {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+input[type="radio"], input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px; height: 16px;
+}
+
+.btn-submit {
+  background: var(--accent);
+  color: #0b0b0f;
+  border: none;
+  padding: 0.85rem 2.5rem;
+  border-radius: 6px;
+  font-family: var(--ff-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  margin-top: 0.5rem;
+}
+
+.btn-submit:hover { opacity: 0.85; transform: translateY(-2px); }
+
+/* ===== ABOUT PAGE ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.about-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.8rem;
+}
+
+.about-block h3 {
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+
+.about-block p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.about-full {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+/* ===== HOBI PAGE ===== */
+.hobi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.hobi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.hobi-card:hover { border-color: var(--accent2); transform: translateY(-5px); }
+
+.hobi-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+.hobi-name {
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.hobi-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+/* ===== BACK BUTTON ===== */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
+  transition: color 0.2s;
+}
+
+.back-link:hover { color: var(--accent); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  nav { padding: 1rem 1.2rem; }
+  .nav-links { gap: 1.2rem; }
+  .hero, .page-wrap { padding: 6rem 1.5rem 3rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <nav>
+    <div class="nav-logo">✦ MyPage</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a href="about.html">About Me</a>
+      <a href="hobi.html" class="active">Hobi</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <a href="index.html" class="back-link">← Kembali ke Home</a>
+
+    <div class="page-tag">— Aktivitas Favorit</div>
+    <h1 class="page-title">Hobi &<br><span class="accent">Minat</span></h1>
+    <div class="divider"></div>
+
+    <div class="hobi-grid">
+      <div class="hobi-card">
+        <div class="hobi-icon">💻</div>
+        <div class="hobi-name">Coding</div>
+        <div class="hobi-desc">Membuat dan mengeksplorasi berbagai proyek web dan aplikasi sederhana.</div>
+      </div>
+      <div class="hobi-card">
+        <div class="hobi-icon">📚</div>
+        <div class="hobi-name">Membaca</div>
+        <div class="hobi-desc">Membaca buku-buku teknologi, pengembangan diri, dan fiksi ilmiah.</div>
+      </div>
+      <div class="hobi-card">
+        <div class="hobi-icon">🎮</div>
+        <div class="hobi-name">Gaming</div>
+        <div class="hobi-desc">Bermain game strategi dan RPG untuk melatih logika dan kreativitas.</div>
+      </div>
+      <div class="hobi-card">
+        <div class="hobi-icon">🎵</div>
+        <div class="hobi-name">Musik</div>
+        <div class="hobi-desc">Mendengarkan berbagai genre musik sebagai teman belajar dan bersantai.</div>
+      </div>
+      <div class="hobi-card">
+        <div class="hobi-icon">📷</div>
+        <div class="hobi-name">Fotografi</div>
+        <div class="hobi-desc">Mengabadikan momen dan keindahan alam sekitar melalui lensa kamera.</div>
+      </div>
+      <div class="hobi-card">
+        <div class="hobi-icon">🚴</div>
+        <div class="hobi-name">Bersepeda</div>
+        <div class="hobi-desc">Bersepeda santai di akhir pekan untuk menjaga kesehatan dan kebugaran.</div>
+      </div>
+    </div>
+
+    <div class="about-full">
+      <p>Hobi-hobi di atas bukan hanya sekadar kesenangan, tetapi juga membantu saya dalam membentuk karakter dan cara berpikir yang lebih kreatif dan terstruktur. Coding, misalnya, melatih logika dan pemecahan masalah; sedangkan membaca memperluas wawasan dan pengetahuan.</p>
+    </div>
+
+    <!-- Form pilih hobi favorit -->
+    <div class="form-card" style="margin-top: 1rem;">
+      <form action="#">
+        <fieldset style="border:none;">
+          <legend>🎯 Pilih Hobi Favoritmu</legend>
+
+          <div class="form-group">
+            <label>Hobi yang kamu sukai (boleh lebih dari satu)</label>
+            <div class="check-group" style="flex-direction:column; gap:0.8rem;">
+              <label><input type="checkbox" name="hobi" value="coding"> Coding</label>
+              <label><input type="checkbox" name="hobi" value="membaca"> Membaca</label>
+              <label><input type="checkbox" name="hobi" value="gaming"> Gaming</label>
+              <label><input type="checkbox" name="hobi" value="musik"> Musik</label>
+              <label><input type="checkbox" name="hobi" value="fotografi"> Fotografi</label>
+              <label><input type="checkbox" name="hobi" value="bersepeda"> Bersepeda</label>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:1.2rem;">
+            <label for="hobi_lain">Hobi lain yang tidak ada di list?</label>
+            <input type="text" id="hobi_lain" name="hobi_lain" placeholder="Tulis hobimu...">
+          </div>
+
+          <input type="submit" value="Submit" class="btn-submit">
+        </fieldset>
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>
